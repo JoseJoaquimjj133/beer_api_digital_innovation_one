@@ -237,15 +237,6 @@ public BeerDTO decrement(@PathVariable Long id,
 
 **Passo 3 — Refactor:** nomes e testes foram revisados: a variável dos testes de serviço foi renomeada para `decrementedBeerDTO`, a quantidade esperada no teste do controller foi corrigida para subtrair em vez de somar, e a documentação Swagger de incremento e decremento foi incluída em `BeerControllerDocs`. Como melhoria futura, a exceção `BeerStockExceededException` foi pensada para estouro de capacidade; para estoque negativo, uma exceção própria deixaria a mensagem mais precisa.
 
-Para validar tudo ao final, executar a suíte completa. No Windows, usando o PowerShell na pasta do projeto, o comando é pelo Maven Wrapper que já acompanha o projeto:
-
-```powershell
-cd "C:\Arquivos JJ\Projeto gerenciamento de estoques de cerveja"
-.\mvnw.cmd clean test
-```
-
-Se o comando `mvn clean test` retornar o erro "O termo 'mvn' não é reconhecido como nome de cmdlet, função, arquivo de script ou programa operável", isso significa apenas que o Maven não está instalado ou não está no PATH do Windows — não é um erro do projeto nem dos testes. O Maven Wrapper (`mvnw.cmd`, com a pasta `.mvn/wrapper`) resolve isso: na primeira execução ele baixa o Maven e as dependências do projeto automaticamente, o que pode levar alguns minutos. Ao final, o resultado esperado é `BUILD SUCCESS`, com o resumo `Tests run: ... Failures: 0, Errors: 0`. Se em vez disso o erro for o `java` não reconhecido, é o JDK que falta no PATH.
-
 ## 6. Resumo
 
 - Teste unitário valida uma unidade isolada, com mocks substituindo as dependências.
